@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tiny-url: short links and QR codes</title>
+<meta name="description" content="Turn long URLs into clean, shareable links and create QR codes in seconds.">
+<meta name="theme-color" content="#f3f7f5">
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/app.css">
+<link rel="stylesheet" href="/static/css/home.css">
+<script type="module" src="/static/js/home.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/static/img/favicon.svg" alt="">tiny-url</a>
+    <button class="btn btn-quiet menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menu</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/#shorten">URL Shortener</a>
+        <a href="/#qr">QR Generator</a>
+        <a href="/#how">How It Works</a>
+      </nav>
+      <div class="account">
+        <span class="account-email" data-in hidden></span>
+        <a class="btn btn-quiet btn-small" href="/signin" data-out>Sign In</a>
+        <a class="btn btn-primary btn-small" href="/#shorten" data-out>Get Started</a>
+        <button class="btn btn-quiet btn-small" type="button" data-in data-logout hidden><span>Sign out</span></button>
+        <a class="btn btn-primary btn-small" href="/dashboard" data-in hidden>Dashboard</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="hero-text">
+        <h1>Shorten Links. Share Smarter.</h1>
+        <p>Turn long URLs into clean, shareable links and create QR codes in seconds. Everything you need to make sharing effortless.</p>
+        <a class="btn btn-line" href="#qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18.500 14v3M14 19h3M20 20v.01"/></svg>Make a QR code</a>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <div class="scene-in">
+          <div class="board slab"></div>
+          <div class="strip" data-strip="https://example.com/spring/catalogue/new-arrivals?ref=newsletter"></div>
+          <div class="tag slab"><img src="/static/img/favicon.svg" alt="">/x7Kp2mQ</div>
+          <div class="qr-tile slab"><img src="/static/img/qr-demo.svg" alt=""></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bench" id="shorten">
+      <form class="bench-form" id="shorten-form" novalidate>
+        <label class="sr-only" for="long-url">Long URL</label>
+        <input class="input" id="long-url" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2100" placeholder="Paste a long URL" aria-describedby="shorten-error">
+        <button class="btn btn-primary" type="submit"><span>Shorten URL</span></button>
+      </form>
+      <p class="error" id="shorten-error" role="alert"></p>
+      <p class="bench-foot" data-out>Free, no account needed. <a href="/signin">Sign in</a> to choose custom endings and manage your links.</p>
+      <p class="bench-foot" data-in hidden>This link will be saved to your <a href="/dashboard">dashboard</a>.</p>
+      <div class="result" id="result" aria-live="polite">
+        <div><div class="result-in">
+          <div>
+            <a class="result-short" target="_blank" rel="noopener"></a>
+            <p class="result-from"></p>
+          </div>
+          <div class="result-actions">
+            <button class="btn btn-primary" type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.500A2.500 2.500 0 0 0 12.500 4h-6A2.500 2.500 0 0 0 4 6.500v6A2.500 2.500 0 0 0 6.500 15H9"/></svg>Copy</button>
+            <button class="btn btn-line" type="button" data-show-qr><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18.500 14v3M14 19h3M20 20v.01"/></svg>QR code</button>
+          </div>
+          <p class="result-note" hidden>You’ve shortened this URL before, so here is the same link.</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <h2 class="features-head">Less link, more room for everything else</h2>
+    <div class="feature-pair">
+      <div class="feature feature-a">
+        <div><h3>Fast URL shortening</h3><p>Paste, press, copy. The short link appears on the same page, ready to send.</p></div>
+        <div class="squeeze" aria-hidden="true"><span class="long">https://example.com/spring/catalogue/new-arrivals?ref=newsletter</span><span class="mid">https://example.com/spring/catalogue</span><span class="short">/x7Kp2mQ</span></div>
+      </div>
+      <div class="feature feature-b">
+        <div><h3>Instant QR generation</h3><p>Make a crisp PNG for any URL, short or long.</p></div>
+        <div class="fan" aria-hidden="true"><img src="/static/img/qr-demo.svg" alt=""><img src="/static/img/qr-demo.svg" alt=""><img src="/static/img/qr-demo.svg" alt=""></div>
+      </div>
+    </div>
+    <div class="feature-list">
+      <div><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffd65c" d="M8 40l24-10 24 10-24 12z"/><path fill="#ff9cc2" d="M8 29l24-10 24 10-24 12z"/><path fill="#0f3a33" d="M8 18L32 8l24 10-24 12z"/></svg><h3>Simple link management</h3><p>Search your links, see how often each was opened, and delete the ones you’re done with.</p></div>
+      <div><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#e8709f" d="M6 22L32 6l26 16v34H6z"/><path fill="#fff" stroke="#0f3a33" stroke-width="2" d="M14 14h36v28H14z"/><path fill="#0f3a33" d="M20 23h5v9h-5zM29.500 23h5v9h-5zM39 23h5v9h-5z"/><path fill="#ff9cc2" d="M6 24l26 18 26-18v32H6z"/></svg><h3>Secure email sign-in</h3><p>We email you a one-time code. There’s no password to invent, forget or leak.</p></div>
+      <div><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffd65c" d="M6 34L58 8 44 56 30 42z"/><path fill="#e3b530" d="M30 42L58 8 24 38v18z"/><path fill="#0f3a33" d="M24 56l6-14 6 6z"/></svg><h3>Easy sharing</h3><p>Copy with one tap, or pick your own ending so people can remember it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="qr-section" id="qr">
+  <div class="wrap qr-grid">
+    <div class="qr-text">
+      <h2>Make a QR code</h2>
+      <p>Enter any web address, including one you’ve already shortened. Codes made from a short link stay simpler, so they scan more easily at small sizes.</p>
+      <form class="qr-form" id="qr-form" novalidate>
+        <div class="field"><label for="qr-url">URL</label><input class="input" id="qr-url" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2100" placeholder="https://"></div>
+        <div class="row">
+          <button class="btn btn-primary" type="submit"><span>Generate QR</span></button>
+          <button class="link-btn" type="button" id="use-last" hidden>Use my new short link</button>
+        </div>
+      </form>
+    </div>
+    <div class="qr-stage"><div class="qr-card slab" id="qr-card">
+    <div class="qr-view" data-qr>
+      <div class="qr-frame"><img alt="" hidden><span class="spinner" hidden></span><svg class="qr-blank" viewBox="0 0 29 29" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2h7v7H2zM20 2h7v7h-7zM2 20h7v7H2zM14 3v5M14 13h5M3 14h6M24 14v4M14 19v7M20 21h6M20 26h3"/></svg></div>
+      <p class="qr-url" hidden></p>
+      <p class="error" role="alert"></p>
+      <div class="qr-actions" hidden>
+        <a class="btn btn-primary btn-small" data-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.500 5 5 5-5M5 20h14"/></svg>Download PNG</a>
+        <button class="btn btn-line btn-small" type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.500A2.500 2.500 0 0 0 12.500 4h-6A2.500 2.500 0 0 0 4 6.500v6A2.500 2.500 0 0 0 6.500 15H9"/></svg>Copy URL</button>
+      </div>
+    </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>From long URL to scannable code</h2>
+    <div class="how-grid">
+      <div class="steps" role="tablist" aria-label="How it works" aria-orientation="vertical">
+        <button class="step" role="tab" type="button" id="step-1" aria-selected="true" aria-controls="demo"><b>1</b><strong>Paste your URL</strong><span>Drop the long address into the box, tracking tags and all.</span><i></i></button>
+        <button class="step" role="tab" type="button" id="step-2" aria-selected="false" aria-controls="demo" tabindex="-1"><b>2</b><strong>Generate your short link</strong><span>One click folds it down to a seven-character code.</span><i></i></button>
+        <button class="step" role="tab" type="button" id="step-3" aria-selected="false" aria-controls="demo" tabindex="-1"><b>3</b><strong>Generate and share QR</strong><span>Turn the link into a QR code, then copy it or download a PNG.</span><i></i></button>
+      </div>
+      <div class="demo" id="demo" role="tabpanel" aria-labelledby="step-1" data-step="1">
+        <div class="demo-in" aria-hidden="true">
+          <div class="act act-1">
+            <div class="window slab"><div class="lines"><span></span><span></span></div></div>
+            <div class="float slab demo-field"><span class="typed">https://example.com/spring/new-arrivals</span></div>
+            <div class="float slab demo-button">Shorten</div>
+            <svg class="pointer" viewBox="0 0 24 24"><path fill="#fff" stroke="#0a2823" stroke-width="1.600" stroke-linejoin="round" d="M5 2.500l14 9.500-6.300 1.200L16.500 20l-3 1.500-3.500-7L5 19z"/></svg>
+          </div>
+          <div class="act act-2">
+            <div class="window slab"></div>
+            <div class="strip" data-strip="https://example.com/spring/catalogue/new-arrivals?ref=newsletter"></div>
+            <div class="tag slab"><img src="/static/img/favicon.svg" alt="">/x7Kp2mQ</div>
+          </div>
+          <div class="act act-3">
+            <div class="window slab"></div>
+            <div class="float slab plate"><img src="/static/img/qr-demo.svg" alt=""></div>
+            <div class="float slab chip chip-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.500A2.500 2.500 0 0 0 12.500 4h-6A2.500 2.500 0 0 0 4 6.500v6A2.500 2.500 0 0 0 6.500 15H9"/></svg>Link copied</div>
+            <div class="float slab chip chip-save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.500 5 5 5-5M5 20h14"/></svg>Download PNG</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2>Questions, answered</h2>
+    <div>
+      <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="faq-1">What is a URL shortener?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="answer" id="faq-1"><div><p>It gives a long web address a short one that is easier to share, print or read aloud. Opening the short link takes people to the original page.</p></div></div></div>
+      <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="faq-2">How does URL shortening work?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="answer" id="faq-2"><div><p>The server checks your URL, saves it, and pairs it with a random seven-character code. When someone opens the short link, the server looks up the code and redirects them to your page.</p></div></div></div>
+      <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="faq-3">Are shortened links permanent?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="answer" id="faq-3"><div><p>Links have no expiry date. A link works until you delete it, for as long as this service and its database are running.</p></div></div></div>
+      <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="faq-4">Can I generate QR codes from URLs?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="answer" id="faq-4"><div><p>Yes. Paste any public web address into the QR generator and download the result as a PNG. You don’t need an account.</p></div></div></div>
+      <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="faq-5">Can I create QR codes for shortened links?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="answer" id="faq-5"><div><p>Yes. Choose “QR code” beside any short link, or paste the short link into the generator. Scans that open a short link are included in its click count.</p></div></div></div>
+      <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="faq-6">Do I need an account to shorten URLs?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="answer" id="faq-6"><div><p>No. Sign in if you want custom endings, click counts, or the ability to find and delete your links later. Links made while signed out can’t be added to an account afterwards.</p></div></div></div>
+      <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="faq-7">How do I manage my shortened links?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="answer" id="faq-7"><div><p>Sign in with your email and open the dashboard. You can search, copy and delete your links there, and see how many times each one was opened.</p></div></div></div>
+      <div class="faq-item"><h3><button type="button" aria-expanded="false" aria-controls="faq-8">Is my information secure?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="answer" id="faq-8"><div><p>There is no password to leak: you sign in with a one-time code that expires after 10 minutes. We store your email address, your links and a total click count, not details about visitors. Short links are public to anyone who has them, so don’t use them to hide private pages.</p></div></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog id="qr-dialog" aria-labelledby="qr-dialog-title">
+  <div class="dialog-head"><h2 id="qr-dialog-title">QR code</h2><button class="btn btn-quiet btn-small" type="button" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">Close</span></button></div>
+  <div class="qr-view" data-qr>
+      <div class="qr-frame"><img alt="" hidden><span class="spinner" hidden></span><!--blank--></div>
+      <p class="qr-url" hidden></p>
+      <p class="error" role="alert"></p>
+      <div class="qr-actions" hidden>
+        <a class="btn btn-primary btn-small" data-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.500 5 5 5-5M5 20h14"/></svg>Download PNG</a>
+        <button class="btn btn-line btn-small" type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.500A2.500 2.500 0 0 0 12.500 4h-6A2.500 2.500 0 0 0 4 6.500v6A2.500 2.500 0 0 0 6.500 15H9"/></svg>Copy URL</button>
+      </div>
+    </div>
+</dialog>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><img src="/static/img/favicon.svg" alt="">tiny-url</a>
+        <p>Short links and QR codes, with a tidy place to keep them.</p>
+      </div>
+      <div><h2>Navigate</h2><ul><li><a href="/">Home</a></li><li><a href="/#how">How It Works</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/signin">Sign In</a></li></ul></div>
+      <div><h2>Features</h2><ul><li><a href="/#shorten">URL Shortener</a></li><li><a href="/#qr">QR Generator</a></li><li><a href="/dashboard">Link dashboard</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/samiaabid06/URL-Shortner">GitHub repository</a></li></ul></div>
+    </div>
+    <small>&copy; 2026 Samia Abid</small>
+  </div>
+</footer>
+</body>
+</html>

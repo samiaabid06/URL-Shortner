@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your links | tiny-url</title>
+<meta name="description" content="Manage your short links.">
+<meta name="theme-color" content="#f3f7f5">
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/app.css">
+<link rel="stylesheet" href="/static/css/dashboard.css">
+<script type="module" src="/static/js/dashboard.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/static/img/favicon.svg" alt="">tiny-url</a>
+    <button class="btn btn-quiet menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menu</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/#shorten">URL Shortener</a>
+        <a href="/#qr">QR Generator</a>
+        <a href="/#how">How It Works</a>
+      </nav>
+      <div class="account">
+        <span class="account-email" data-in></span>
+        <button class="btn btn-line btn-small" type="button" data-logout><span>Sign out</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="dash wrap">
+  <h1>Your links</h1>
+  <form class="composer" id="composer" novalidate>
+    <div class="field"><label for="new-url">Long URL</label><input class="input" id="new-url" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2100" aria-describedby="composer-error"></div>
+    <div class="field"><label for="new-alias">Custom ending <span class="optional">(optional)</span></label><div class="alias"><span aria-hidden="true">/</span><input class="input" id="new-alias" name="alias" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" aria-describedby="composer-error"></div></div>
+    <button class="btn btn-primary" type="submit"><span>Shorten URL</span></button>
+    <p class="error" id="composer-error" role="alert"></p>
+  </form>
+
+  <div class="list-head">
+    <h2 id="count">All links</h2>
+    <div class="search"><label class="sr-only" for="search">Search links</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input class="input" id="search" type="search" placeholder="Search links" autocomplete="off"></div>
+  </div>
+  <ul class="links" id="links" aria-busy="true"></ul>
+  <div id="loading"><div class="bones"></div><div class="bones"></div><div class="bones"></div></div>
+  <div class="state" id="empty" hidden><svg viewBox="0 0 150 90" aria-hidden="true"><path fill="#e8709f" d="M5 26l28-16v54L5 80z"/><path fill="#ff9cc2" d="M33 10l28 16v54L33 64z"/><path fill="#e8709f" d="M61 26l28-16v54L61 80z"/><path fill="#ff9cc2" d="M89 10l28 16v54L89 64z"/><path fill="#ffd65c" d="M117 26l28-16v54l-28 16z"/></svg><h3>No links yet</h3><p>Paste a long URL above and your first short link will appear here.</p></div>
+  <div class="state" id="none" hidden><h3>No matching links</h3><p>Try part of the original address or the short ending.</p><button class="btn btn-line btn-small" type="button" id="clear">Clear search</button></div>
+  <div class="state" id="failed" role="alert" hidden><h3>Your links didn’t load</h3><p id="failed-why"></p><button class="btn btn-line btn-small" type="button" id="retry">Try again</button></div>
+  <div class="more"><button class="btn btn-line" type="button" id="more" hidden><span>Show more</span></button></div>
+</main>
+
+<template id="link-row">
+  <li class="link">
+    <div class="link-main"><a class="link-short" target="_blank" rel="noopener"></a><p class="link-to"></p></div>
+    <p class="link-clicks"></p>
+    <p class="link-date"><time></time></p>
+    <div class="link-actions">
+      <button class="btn btn-quiet btn-small copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.500A2.500 2.500 0 0 0 12.500 4h-6A2.500 2.500 0 0 0 4 6.500v6A2.500 2.500 0 0 0 6.500 15H9"/></svg>Copy</button>
+      <button class="btn btn-quiet btn-small qr" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18.500 14v3M14 19h3M20 20v.01"/></svg>QR</button>
+      <button class="btn btn-quiet btn-small remove" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4.500h4V7M7 7l.8 12.500h8.400L17 7M10.500 11v5M13.500 11v5"/></svg><span class="sr-only">Delete</span></button>
+    </div>
+  </li>
+</template>
+
+<dialog id="qr-dialog" aria-labelledby="qr-dialog-title">
+  <div class="dialog-head"><h2 id="qr-dialog-title">QR code</h2><button class="btn btn-quiet btn-small" type="button" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">Close</span></button></div>
+  <div class="qr-view" data-qr>
+      <div class="qr-frame"><img alt="" hidden><span class="spinner" hidden></span><!--blank--></div>
+      <p class="qr-url" hidden></p>
+      <p class="error" role="alert"></p>
+      <div class="qr-actions" hidden>
+        <a class="btn btn-primary btn-small" data-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.500 5 5 5-5M5 20h14"/></svg>Download PNG</a>
+        <button class="btn btn-line btn-small" type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.500A2.500 2.500 0 0 0 12.500 4h-6A2.500 2.500 0 0 0 4 6.500v6A2.500 2.500 0 0 0 6.500 15H9"/></svg>Copy URL</button>
+      </div>
+    </div>
+</dialog>
+
+<dialog id="delete-dialog" aria-labelledby="delete-title">
+  <h2 id="delete-title">Delete this link?</h2>
+  <p class="muted" id="delete-what"></p>
+  <div class="dialog-actions"><button class="btn btn-line btn-small" type="button" data-close>Keep it</button><button class="btn btn-danger btn-small" type="button" id="delete-yes"><span>Delete link</span></button></div>
+</dialog>
+</body>
+</html>

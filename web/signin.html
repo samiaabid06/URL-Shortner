@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to tiny-url</title>
+<meta name="description" content="Sign in with a one-time code sent to your email.">
+<meta name="theme-color" content="#f3f7f5">
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/app.css">
+<script type="module" src="/static/js/signin.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/static/img/favicon.svg" alt="">tiny-url</a>
+    <button class="btn btn-quiet menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menu</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/#shorten">URL Shortener</a>
+        <a href="/#qr">QR Generator</a>
+        <a href="/#how">How It Works</a>
+      </nav>
+      <div class="account">
+        <span class="account-email" data-in hidden></span>
+        <a class="btn btn-quiet btn-small" href="/signin" data-out>Sign In</a>
+        <a class="btn btn-primary btn-small" href="/#shorten" data-out>Get Started</a>
+        <button class="btn btn-quiet btn-small" type="button" data-in data-logout hidden><span>Sign out</span></button>
+        <a class="btn btn-primary btn-small" href="/dashboard" data-in hidden>Dashboard</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="solo">
+  <div class="solo-card">
+    <h1>Sign in</h1>
+    <form id="email-form" novalidate>
+      <p class="muted">Enter your email and we’ll send you a six-digit code. New here? This creates your account too.</p>
+      <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-error"></div>
+      <p class="error" id="email-error" role="alert"></p>
+      <button class="btn btn-primary" type="submit"><span>Send code</span></button>
+    </form>
+    <form id="code-form" novalidate hidden>
+      <p class="muted">Enter the code we sent to <strong id="sent-to"></strong>. It expires in 10 minutes.</p>
+      <p class="note" id="dev-note" hidden>Development mode: no email was sent. The code is printed in the terminal where the server is running.</p>
+      <div class="field"><label for="code">Six-digit code</label><input class="input code-input" id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="code-error"></div>
+      <p class="error" id="code-error" role="alert"></p>
+      <button class="btn btn-primary" type="submit"><span>Sign in</span></button>
+      <div class="row"><button class="link-btn" type="button" id="resend">Send a new code</button><button class="link-btn" type="button" id="change">Use another email</button></div>
+    </form>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><img src="/static/img/favicon.svg" alt="">tiny-url</a>
+        <p>Short links and QR codes, with a tidy place to keep them.</p>
+      </div>
+      <div><h2>Navigate</h2><ul><li><a href="/">Home</a></li><li><a href="/#how">How It Works</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/signin">Sign In</a></li></ul></div>
+      <div><h2>Features</h2><ul><li><a href="/#shorten">URL Shortener</a></li><li><a href="/#qr">QR Generator</a></li><li><a href="/dashboard">Link dashboard</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/samiaabid06/URL-Shortner">GitHub repository</a></li></ul></div>
+    </div>
+    <small>&copy; 2026 Samia Abid</small>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link not found | tiny-url</title>
+<meta name="description" content="This short link doesn't exist.">
+<meta name="theme-color" content="#f3f7f5">
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/app.css">
+<script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/static/img/favicon.svg" alt="">tiny-url</a>
+    <button class="btn btn-quiet menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menu</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/#shorten">URL Shortener</a>
+        <a href="/#qr">QR Generator</a>
+        <a href="/#how">How It Works</a>
+      </nav>
+      <div class="account">
+        <span class="account-email" data-in hidden></span>
+        <a class="btn btn-quiet btn-small" href="/signin" data-out>Sign In</a>
+        <a class="btn btn-primary btn-small" href="/#shorten" data-out>Get Started</a>
+        <button class="btn btn-quiet btn-small" type="button" data-in data-logout hidden><span>Sign out</span></button>
+        <a class="btn btn-primary btn-small" href="/dashboard" data-in hidden>Dashboard</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="solo">
+  <div class="lost">
+    <svg viewBox="0 0 150 90" aria-hidden="true"><path fill="#e8709f" d="M5 26l28-16v54L5 80z"/><path fill="#ff9cc2" d="M33 10l28 16v54L33 64z"/><path fill="#e8709f" d="M61 26l28-16v54L61 80z"/><path fill="#ff9cc2" d="M89 10l28 16v54L89 64z"/><path fill="#ffd65c" d="M117 26l28-16v54l-28 16z"/></svg>
+    <h1>Nothing at this address</h1>
+    <p class="muted">The link may have been deleted, or a character may be off. Short links are case-sensitive, so check it against the original.</p>
+    <a class="btn btn-primary" href="/">Go to the homepage</a>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><img src="/static/img/favicon.svg" alt="">tiny-url</a>
+        <p>Short links and QR codes, with a tidy place to keep them.</p>
+      </div>
+      <div><h2>Navigate</h2><ul><li><a href="/">Home</a></li><li><a href="/#how">How It Works</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/signin">Sign In</a></li></ul></div>
+      <div><h2>Features</h2><ul><li><a href="/#shorten">URL Shortener</a></li><li><a href="/#qr">QR Generator</a></li><li><a href="/dashboard">Link dashboard</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/samiaabid06/URL-Shortner">GitHub repository</a></li></ul></div>
+    </div>
+    <small>&copy; 2026 Samia Abid</small>
+  </div>
+</footer>
+</body>
+</html>
